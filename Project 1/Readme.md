@@ -29,8 +29,11 @@ Prepared a clean and structured dataset for further analysis while retaining all
 
 ---
 ### 👀 Xlsx file
-To check out the [cleaned dataset](https://docs.google.com/spreadsheets/d/1f3lW1xdp2N6SeuR7BMJ08lyXXnXEDMhf/edit?usp=drive_link&ouid=102712416489497756938&rtpof=true&sd=true)
+To check out the:
 
+[Cleaned dataset](https://docs.google.com/spreadsheets/d/1f3lW1xdp2N6SeuR7BMJ08lyXXnXEDMhf/edit?usp=drive_link&ouid=102712416489497756938&rtpof=true&sd=true)
+
+[Linkedin post](https://lnkd.in/p/dyzfvYgX)
 ---
 
 ### 💡 Skills
