@@ -1,0 +1,25 @@
+# Task-1-Data-Cleaning
+## 🧹 Data Cleaning and Preparation with Excel
+
+```
+
+### 🎯 Objective
+To clean and prepare a raw dataset for analysis by identifying missing values, checking duplicates, standardizing data formats and validating records.
+
+### Dataset Overview
+- **Records:** 1,200
+- **Columns:** 14
+- **Tool:** Microsoft Excel
+
+## Tasks Performed
+- Identified 309 missing values in `CouponCode` and replaced blanks with "Not Provided".
+- Checked for duplicates. No full-row duplicates were found.
+- Standardized date and numerical data types.
+- Validated `TotalPrice` against `Quantity × UnitPrice`.
+- Checked for unnecessary spaces and preserved all original records.
+
+## Key Outcome
+Prepared a clean and structured dataset for further analysis while retaining all 1,200 records and 14 columns.
+
+## Skills
+Microsoft Excel | Data Cleaning | Missing Value Handling | Duplicate Detection | Data Validation
