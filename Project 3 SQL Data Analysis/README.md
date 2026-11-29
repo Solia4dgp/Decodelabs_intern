@@ -1,10 +1,4 @@
-# 📊 SQL Data Analysis Internship Task
-
-## 🎯 Project Overview
-
-This repository contains my completed SQL Data Analysis task as part of my internship.
-
-The task involved using PostgreSQL to query an order dataset, explore patterns and extract insights through fundamental SQL operations and aggregate functions.
+# 📊 SQL Data Analysis 
 
 ## 🎯 Objective
 
@@ -14,11 +8,6 @@ Use SQL queries to extract insights from a dataset.
 
 The dataset contains 14 columns covering order details, customer information, product details, payment methods, shipping information and order status.
 
-## 🛠️ Tools Used
-
-- PostgreSQL
-- pgAdmin 4
-
 ## 💻 SQL Concepts Applied
 
 ### 1. SELECT Queries
@@ -26,25 +15,55 @@ The dataset contains 14 columns covering order details, customer information, pr
 - Retrieved all records from the dataset.
 - Selected specific columns for analysis.
 
-![SELECT Query Screenshot](Screenshots/select-query.png)
+```
+SELECT * FROM orders;
+```
+<img width="807" height="409" alt="Table" src="https://github.com/user-attachments/assets/eea71ba9-c542-49c7-8cea-220259e3f6b5" />
+
+```
+SELECT
+"OrderID","Product","Quantity","UnitPrice","PaymentMethod","OrderStatus"
+FROM orders;
+```
+
+<img width="784" height="306" alt="table 2" src="https://github.com/user-attachments/assets/5ecd98be-c015-461c-b197-76f97cc2c528" />
 
 ### 2. WHERE Clause
 
 - Filtered records based on specified conditions.
 
-![WHERE Query Screenshot](Screenshots/where-query.png)
+```SELECT * FROM orders
+WHERE "OrderStatus" = 'Delivered';
+```
+
+<img width="763" height="349" alt="where" src="https://github.com/user-attachments/assets/19fd2d8b-6bc5-444a-a349-d618463d8259" />
 
 ### 3. ORDER BY Clause
 
 - Sorted records to examine order values and other dataset attributes.
 
-![ORDER BY Query Screenshot](Screenshots/order-by.png)
+```
+SELECT
+"OrderID","Product","TotalPrice"
+FROM orders
+ORDER BY "TotalPrice" DESC;
+```
+
+<img width="796" height="371" alt="order by" src="https://github.com/user-attachments/assets/d32613c8-0cf6-4dc7-8d26-218fb036c9c7" />
 
 ### 4. GROUP BY Clause
 
 - Grouped records by product, order status and payment method.
 
-![GROUP BY Query Screenshot](Screenshots/group-by.png)
+```
+SELECT "Product",
+COUNT("OrderID") AS Total_Orders
+FROM orders
+GROUP BY "Product"
+ORDER BY Total_Orders DESC;
+```
+
+<img width="710" height="290" alt="group by" src="https://github.com/user-attachments/assets/5d74e701-0f2c-4e74-a749-c0887a5e36f4" />
 
 ### 5. Aggregate Functions
 
@@ -54,7 +73,38 @@ Applied the following functions:
 - SUM() – Calculated total sales revenue.
 - AVG() – Calculated average order value.
 
-![Aggregate Functions Screenshot](Screenshots/aggregations.png)
+```
+SELECT COUNT(*) AS Total_Orders,
+SUM("TotalPrice") AS Total_Revenue,
+AVG("TotalPrice") AS Average_Order_Value
+FROM orders;
+```
+
+<img width="759" height="401" alt="aggregate" src="https://github.com/user-attachments/assets/2e662992-dc55-4ed9-ad91-9dad864c13b7" />
+
+### Combinations
+```
+SELECT"OrderStatus",
+COUNT(*) AS Number_of_Orders,
+SUM("TotalPrice") AS Total_Revenue,
+AVG("TotalPrice") AS Average_Order_Value
+FROM orders
+GROUP BY "OrderStatus"
+ORDER BY Total_Revenue DESC;
+```
+
+<img width="785" height="332" alt="end" src="https://github.com/user-attachments/assets/924b97e0-88a9-42ba-90fc-161ece7b6bbf" />
+
+```
+SELECT "PaymentMethod",
+COUNT(*) AS Total_Transactions,
+SUM("TotalPrice") AS Total_Sales
+FROM orders
+GROUP BY "PaymentMethod"
+ORDER BY Total_Sales DESC;
+```
+
+<img width="770" height="399" alt="end 2" src="https://github.com/user-attachments/assets/6ba791ef-c8f5-45f9-9c18-31ba42861f71" />
 
 ## 📈 Analysis Areas
 
@@ -72,6 +122,3 @@ Applied the following functions:
 - Aggregate functions
 - PostgreSQL
 
-## 📝 Conclusion
-
-This internship task provided practical experience in using PostgreSQL to retrieve, filter, organise and summarise data. It strengthened my understanding of SQL fundamentals and their application in data analysis.
